@@ -1,13 +1,14 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException # <-- HTTPException を追加
 from starlette.responses import JSONResponse # <-- この行を追加
 from sqlalchemy.orm import Session
 from typing import List
 from .security import verify_password
 from starlette.responses import JSONResponse
 
-from . import crud, schemas
+from . import crud, schemas, models # <-- models をここに追加
 from .database import get_db
 from .auth import require_teacher, get_current_user # ログインユーザーを取得する関数をインポート
+from .security import verify_password # <-- verify_password も必要
 
 router = APIRouter(
     prefix="/api",
@@ -42,6 +43,7 @@ def change_current_user_password(
     if not verify_password(password_data.current_password, current_user.password_hash):
         raise HTTPException(status_code=400, detail="現在のパスワードが正しくありません。")
     
+    # ここで models が使われている
     if isinstance(current_user, models.Teacher):
         crud.update_teacher_password(db, current_user, password_data.new_password)
     elif isinstance(current_user, models.Parent):

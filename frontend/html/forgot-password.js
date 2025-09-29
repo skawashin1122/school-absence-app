@@ -1,6 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
     const API_BASE_URL = '/api'; // ★ APIのベースURLを定義
 
+    // --- 「戻る」ボタンのリンク先を動的に設定 ---
+    const backButton = document.querySelector('a.button-secondary');
+    if (backButton) {
+        const params = new URLSearchParams(window.location.search);
+        const fromPage = params.get('from'); // URLから 'from' パラメータを取得
+
+        if (fromPage === 'teacher') {
+            backButton.href = '/teacher.html';
+        } else {
+            // デフォルトは保護者画面
+            backButton.href = '/index.html';
+        }
+    }
+
     const form = document.getElementById('forgot-password-form');
     const messageEl = document.getElementById('message');
 

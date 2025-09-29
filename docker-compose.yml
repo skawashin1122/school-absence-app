@@ -8,6 +8,8 @@ services:
       - ./backend:/app
     environment:
       - DATABASE_URL=postgresql://user:password@db:5432/school_db
+    env_file:
+      - .env
     depends_on:
       - db
 

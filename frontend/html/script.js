@@ -60,9 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Content-Type': 'application/json',
             };
 
-            // ▼▼▼ デバッグコードを追加 ▼▼▼
-            console.log("apiFetch実行時のstate.token:", state.token);
-
             if (state.token) {
                 defaultHeaders['Authorization'] = `Bearer ${state.token}`;
             }
@@ -116,23 +113,55 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // logout 関数を修正 (名前なども非表示にする)
     const logout = () => {
         state.token = null;
         state.user = null;
         localStorage.removeItem('authToken');
+        localStorage.removeItem('userInfo');
+
+        // ▼▼▼ この3行が重要 ▼▼▼
+        const parentNameEl = document.getElementById('parent-name');
+        const changePasswordLink = document.getElementById('change-password-link');
+        const logoutButton = document.getElementById('logout-button');
+        
+        if(parentNameEl) parentNameEl.classList.add('hidden');
+        if(changePasswordLink) changePasswordLink.classList.add('hidden');
+        if(logoutButton) logoutButton.classList.add('hidden');
+
         showScreen('login');
-        logoutButton.classList.add('hidden');
     };
     
     // --- 初期化・ユーザー情報設定 ---
-    // initializeUser を修正 (ダミーデータを削除)
     const initializeUser = (userInfo) => {
+
         // APIから受け取った本物のユーザー情報をstateに保存
         state.user = userInfo;
+
+        // ▼▼▼ このブロックを新たに追加 ▼▼▼
+        if (state.user && state.user.name) {
+
+            // ヘッダーに保護者名を表示
+            const parentNameEl = document.getElementById('parent-name');
+            const changePasswordLink = document.getElementById('change-password-link');
+            const logoutButton = document.getElementById('logout-button');
+
+            // パスワード変更とログアウトボタンを表示
+            if(parentNameEl) {
+                parentNameEl.textContent = `${state.user.name} 様`;
+                parentNameEl.classList.remove('hidden');
+            }
+            if(changePasswordLink) changePasswordLink.classList.remove('hidden');
+            if(logoutButton) logoutButton.classList.remove('hidden');
+
+        } else {
+            // ▼▼▼ デバッグログを追加 ▼▼▼
+            console.error("【エラー】state.user または state.user.name が見つからないため、ヘッダーを更新できません。");
+        }
+        // ▲▲▲ ここまで追加 ▲▲▲
         
         setupMainScreen();
         showScreen('main');
-        logoutButton.classList.remove('hidden');
     };
 
     const setupMainScreen = () => {
@@ -322,7 +351,11 @@ document.addEventListener('DOMContentLoaded', () => {
             state.token = token;
             
             // ★JSONをパースしてinitializeUserに渡す
-            const userInfo = JSON.parse(userInfoJson); 
+            const userInfo = JSON.parse(userInfoJson);
+            
+            // ▼▼▼ デバッグログを追加 ▼▼▼
+            console.log("【リロード時】これから initializeUser を呼び出します。userInfo:", userInfo);
+
             initializeUser(userInfo);
         } else {
             // トークンまたは情報がなければログアウト（ログイン画面表示）

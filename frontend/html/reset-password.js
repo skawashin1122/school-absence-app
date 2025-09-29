@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('reset-password-form');
     const messageEl = document.getElementById('message');
 
-    // URLからリセットトークンを取得
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
 
@@ -36,7 +35,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             messageEl.textContent = 'パスワードが正常にリセットされました。ログインページに移動します。';
             messageEl.classList.add('success');
-            setTimeout(() => { window.location.href = '/index.html' }, 3000);
+            form.querySelector('button').disabled = true;
+
+            setTimeout(() => {
+                // APIから返ってきた role 情報でリダイレクト先を決定
+                if (data.role === 'teacher') {
+                    window.location.href = '/teacher.html';
+                } else {
+                    window.location.href = '/index.html';
+                }
+            }, 3000); // 3秒後に実行
 
         } catch (error) {
             messageEl.textContent = error.message;

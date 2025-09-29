@@ -116,7 +116,7 @@ BEGIN
 END $$;
 
 -- 教員
-INSERT INTO teachers (id, school_id, name, email, password_hash, is_admin) VALUES (31, 1, '河野 真一', 'skawano@example.com', '$2b$12$9Ozgpl5Y3p1GBxRrWBMuZOxVy7sG6YSnEPtLquCXpM.XLYWXaweFW', false);
+INSERT INTO teachers (id, school_id, name, email, password_hash, is_admin) VALUES (31, 1, '河野 真一', '941574_teacher@g.miyazaki-c.ed.jp', '$2b$12$9Ozgpl5Y3p1GBxRrWBMuZOxVy7sG6YSnEPtLquCXpM.XLYWXaweFW', false);
 INSERT INTO teacher_class_associations (teacher_id, class_id) VALUES (31, 14);
 
 -- シーケンスの値をリセット

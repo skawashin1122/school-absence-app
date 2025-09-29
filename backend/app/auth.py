@@ -9,6 +9,9 @@ from . import crud, schemas, models
 from .database import get_db
 from .security import create_access_token, verify_password, verify_token, create_password_reset_token, verify_password_reset_token
 
+from .email import send_reset_password_email # メール送信関数をインポート
+from fastapi import BackgroundTasks # バックグラウンドタスクを利用
+
 login_attempts = {}
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
@@ -100,28 +103,55 @@ async def require_admin(current_teacher: models.Teacher = Depends(require_teache
         raise HTTPException(status_code=403, detail="Administrator privileges required")
     return current_teacher
 
+# @router.post("/password-recovery")
+# def recover_password(body: schemas.PasswordResetRequest, db: Session = Depends(get_db)):
+#     """パスワードリセットを申請し、リセットトークンを生成する"""
+#     email = body.email
+#     teacher = crud.get_teacher_by_email(db, email=email)
+#     parent = crud.get_parent_by_email(db, email=email)
+
+#     if not teacher and not parent:
+#         # print(f"存在しないユーザー'{email}'のパスワードリセットが試行されました。") # このログは不要かも
+#         return JSONResponse(status_code=200, content={"message": "If that email address is in our database, we will send you an email to reset your password."})
+
+#     role = "teacher" if teacher else "parent"
+#     reset_token = create_password_reset_token(email=email, role=role)
+    
+#     # --- ▼▼▼ logger.info を print に変更 ▼▼▼ ---
+#     reset_link = f"https://localhost/reset-password.html?token={reset_token}"
+#     print("="*50, flush=True)
+#     print(f"パスワードリセットが申請されました: {email} ({role})", flush=True)
+#     print("以下のリンクをユーザーに送信してください（メール送信の代わり）:", flush=True)
+#     print(f"{reset_link}", flush=True)
+#     print("="*50, flush=True)
+#     # --- ▲▲▲ ここまで ▲▲▲ ---
+
+#     return JSONResponse(status_code=200, content={"message": "If that email address is in our database, we will send you an email to reset your password."})
+
+# recover_password 関数をこれで置き換える
 @router.post("/password-recovery")
-def recover_password(body: schemas.PasswordResetRequest, db: Session = Depends(get_db)):
+async def recover_password(
+    body: schemas.PasswordResetRequest, 
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db)
+):
     """パスワードリセットを申請し、リセットトークンを生成する"""
     email = body.email
     teacher = crud.get_teacher_by_email(db, email=email)
     parent = crud.get_parent_by_email(db, email=email)
 
+    # ▼▼▼ ここのインデントを修正 ▼▼▼
     if not teacher and not parent:
-        # print(f"存在しないユーザー'{email}'のパスワードリセットが試行されました。") # このログは不要かも
+        logger.info(f"存在しないユーザー'{email}'のパスワードリセットが試行されました。")
+        # return文をインデントする
         return JSONResponse(status_code=200, content={"message": "If that email address is in our database, we will send you an email to reset your password."})
 
     role = "teacher" if teacher else "parent"
     reset_token = create_password_reset_token(email=email, role=role)
-    
-    # --- ▼▼▼ logger.info を print に変更 ▼▼▼ ---
     reset_link = f"https://localhost/reset-password.html?token={reset_token}"
-    print("="*50, flush=True)
-    print(f"パスワードリセットが申請されました: {email} ({role})", flush=True)
-    print("以下のリンクをユーザーに送信してください（メール送信の代わり）:", flush=True)
-    print(f"{reset_link}", flush=True)
-    print("="*50, flush=True)
-    # --- ▲▲▲ ここまで ▲▲▲ ---
+
+    background_tasks.add_task(send_reset_password_email, recipient_email=email, reset_link=reset_link)
+    logger.info(f"パスワードリセットメールの送信タスクを追加しました: {email}")
 
     return JSONResponse(status_code=200, content={"message": "If that email address is in our database, we will send you an email to reset your password."})
 
@@ -140,5 +170,11 @@ def reset_password(body: schemas.PasswordResetConfirm, db: Session = Depends(get
         user = crud.get_parent_by_email(db, email=token_data.email)
         if not user: raise HTTPException(status_code=404, detail="User not found")
         crud.update_parent_password(db, user, body.new_password)
+    else:
+        raise HTTPException(status_code=400, detail="Invalid role in token")
 
-    return JSONResponse(status_code=200, content={"message": "パスワードが正常にリセットされました。"})
+    # ▼▼▼ 応答を修正 ▼▼▼
+    return JSONResponse(status_code=200, content={
+        "message": "パスワードが正常にリセットされました。",
+        "role": token_data.role
+    })
