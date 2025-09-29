@@ -1,0 +1,41 @@
+services:
+  backend:
+    build: ./backend
+    container_name: school_app_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/school_db
+    depends_on:
+      - db
+
+  frontend:
+    image: nginx:alpine
+    container_name: school_app_frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/html:/usr/share/nginx/html
+      - ./frontend/nginx/conf:/etc/nginx/conf.d
+      - ./frontend/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15-alpine
+    container_name: school_app_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+      - ./db_init:/docker-entrypoint-initdb.d
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=school_db
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:

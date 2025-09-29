@@ -1,0 +1,275 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --text-color: #333;
+    --error-color: #dc3545;
+    --border-radius: 8px;
+    --box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 1.5rem;
+}
+
+h1, h2 {
+    color: var(--primary-color);
+}
+h1 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+h2 {
+    font-size: 1.5rem;
+}
+
+/* フォーム */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+.radio-group {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* ボタン */
+.button-primary, .button-secondary {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.button-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.button-primary:hover {
+    background-color: #0056b3;
+}
+.button-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.button-secondary:hover {
+    background-color: #5a6268;
+}
+#logout-button {
+    background: none;
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: var(--border-radius);
+}
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* タブ */
+.tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+}
+.tab-button {
+    flex-grow: 1;
+    padding: 0.8rem;
+    font-size: 1rem;
+    background-color: #e9ecef;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+.tab-button.active {
+    border-bottom: 3px solid var(--primary-color);
+    background-color: white;
+}
+
+/* 履歴 */
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.history-item {
+    background-color: white;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border-left: 5px solid var(--secondary-color);
+}
+.history-item[data-status="approved"] { border-left-color: #28a745; }
+.history-item[data-status="pending"] { border-left-color: #ffc107; }
+.history-item[data-status="rejected"] { border-left-color: var(--error-color); }
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+.status-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: white;
+}
+.status-approved { background-color: #28a745; }
+.status-pending { background-color: #ffc107; color: #333 }
+.status-rejected { background-color: var(--error-color); }
+
+/* 確認画面 */
+#confirm-details {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+}
+#confirm-details p {
+    margin: 0 0 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+#confirm-details p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+#confirm-details strong {
+    display: block;
+    color: var(--primary-color);
+    margin-bottom: 0.2rem;
+}
+
+/* ユーティリティ */
+.hidden {
+    display: none !important;
+}
+.error-message {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+}
+
+/* ローディング */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+/* 読み取り専用のように見せかけるselect要素のスタイル */
+.readonly-select {
+    pointer-events: none; /* マウスイベント（クリックなど）を無効化 */
+    background-color: #e9ecef; /* disabledの時の背景色に似せる */
+    color: #495057; /* disabledの時の文字色に似せる */
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ヘッダーメニュー */
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.menu-link {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.menu-link:hover {
+    text-decoration: underline;
+}
+/* フォームフッター */
+.form-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+/* メッセージ表示用 */
+.message {
+    min-height: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+.message.success { color: #28a745; }
+.message.error { color: var(--error-color); }
+
+/* レスポンシブ (PC用) */
+@media (min-width: 768px) {
+    .app-container {
+        padding: 2rem;
+        background-color: white;
+        margin-top: 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+    }
+    .button-group {
+        flex-direction: row-reverse;
+    }
+}

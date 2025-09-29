@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教員用管理画面</title>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="teacher_style.css">
+</head>
+<body>
+
+    <!-- ログイン画面 -->
+    <div id="login-container">
+        <div class="login-box">
+            <h2>教員用ログイン</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="teacher-email">メールアドレス</label>
+                    <input type="email" id="teacher-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-password">パスワード</label>
+                    <input type="password" id="teacher-password" required>
+                </div>
+                <p id="login-error" class="error-message"></p>
+                <button type="submit" class="button-primary">ログイン</button>
+            </form>
+            <div class="form-footer">
+                <a href="/forgot-password.html">パスワードをお忘れですか？</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ダッシュボード画面 -->
+    <div id="dashboard-container" class="hidden">
+        <header class="dashboard-header">
+            <h1>教員用ダッシュボード</h1>
+            <div class="header-menu">
+                <span id="teacher-name"></span>
+                <a href="/change-password.html" class="menu-link">パスワード変更</a>
+                <button id="logout-button">ログアウト</button>
+            </div>
+        </header>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <span id="stat-today-total" class="stat-number">0</span>
+                <p class="stat-label">本日の連絡</p>
+            </div>
+            <div class="stat-card">
+                <span id="stat-today-absence" class="stat-number">0</span>
+                <p class="stat-label">本日の欠席</p>
+            </div>
+            <div class="stat-card">
+                <span id="stat-today-late" class="stat-number">0</span>
+                <p class="stat-label">本日の遅刻</p>
+            </div>
+            <div class="stat-card">
+                <span id="stat-unconfirmed-count" class="stat-number urgent">0</span>
+                <p class="stat-label">未確認の連絡</p>
+            </div>
+            <div class="stat-card secondary">
+                <span id="stat-this-week-total" class="stat-number">0</span>
+                <p class="stat-label">今週の連絡合計</p>
+            </div>
+        </section>
+
+        <div class="dashboard-main">
+            <aside class="filters-sidebar">
+                <h3>フィルタリング</h3>
+                <form id="filters-form">
+                    <div class="filter-group">
+                        <label for="class-filter">クラス</label>
+                        <select id="class-filter">
+                            <option value="">すべてのクラス</option>
+                            <!-- クラスはJSで動的に追加 -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="date-start-filter">開始日</label>
+                        <input type="date" id="date-start-filter">
+                    </div>
+                    <div class="filter-group">
+                        <label for="date-end-filter">終了日</label>
+                        <input type="date" id="date-end-filter">
+                    </div>
+                    <div class="filter-group">
+                        <label for="reason-filter">理由</label>
+                        <select id="reason-filter">
+                            <option value="">すべて</option>
+                            <option value="sick">病気</option>
+                            <option value="family_matter">家庭の事情</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="status-filter">ステータス</label>
+                        <select id="status-filter">
+                            <option value="">すべて</option>
+                            <option value="pending">確認中</option>
+                            <option value="approved">承認済</option>
+                        </select>
+                    </div>
+                </form>
+                <button id="filter-apply-button" class="button-primary">適用</button>
+                <button id="filter-reset-button">リセット</button>
+            </aside>
+
+            <main class="content-area">
+                <section class="table-section">
+                    <div class="table-header">
+                        <h2>欠席・遅刻一覧</h2>
+                        <button id="export-csv-button" class="button-secondary">CSVエクスポート</button>
+                    </div>
+                    <div class="table-wrapper">
+                         <table id="reports-table" class="display" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>連絡日時</th>
+                                    <th>生徒名</th>
+                                    <th>学年</th>
+                                    <th>クラス</th>
+                                    <th>日付</th>
+                                    <th>種別</th>
+                                    <th>理由</th>
+                                    <th>ステータス</th>
+                                    <th>アクション</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- データはJSで動的に挿入 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section class="chart-section">
+                    <div class="chart-header">
+                        <h3>連絡件数トレンド</h3>
+                        <div class="chart-toggle-buttons">
+                            <button id="toggle-weekly" class="toggle-button active">週別</button>
+                            <button id="toggle-monthly" class="toggle-button">月別</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trends-chart"></canvas>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ローディングオーバーレイ -->
+    <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- 通知トースト -->
+    <div id="notification-toast" class="hidden"></div>
+
+    <!-- ▼▼▼ このモーダル要素を新たに追加 ▼▼▼ -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-button">&times;</button>
+            <h2>連絡詳細</h2>
+            <div id="modal-details-content">
+                <!-- ここにJSで詳細が挿入される -->
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script type="text/javascript" src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="teacher_script.js"></script>
+</body>
+</html>

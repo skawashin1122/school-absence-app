@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欠席・遅刻連絡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>欠席・遅刻連絡</h1>
+            <div class="header-menu">
+                <a href="/change-password.html" class="menu-link hidden">パスワード変更</a>
+                <button id="logout-button" class="hidden">ログアウト</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- ログイン画面 -->
+            <section id="login-screen">
+                <h2>ログイン</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">パスワード</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <p id="login-error" class="error-message"></p>
+                    <button type="submit" class="button-primary">ログイン</button>
+                </form>
+                <div class="form-footer">
+                    <a href="/forgot-password.html">パスワードをお忘れですか？</a>
+                </div>
+            </section>
+
+            <!-- メイン画面（タブ切り替え） -->
+            <section id="main-screen" class="hidden">
+                <nav class="tabs">
+                    <button id="tab-report" class="tab-button active">新規連絡</button>
+                    <button id="tab-history" class="tab-button">連絡履歴</button>
+                </nav>
+
+                <!-- 新規連絡フォーム -->
+                <div id="report-content">
+                    <form id="report-form">
+                        <div class="form-group">
+                            <label for="student-select">生徒</label>
+                            <!-- ▼▼▼ name="student-select" を追加 ▼▼▼ -->
+                            <select id="student-select" name="student-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>種別</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="absence-type" value="absence" required checked> 欠席</label>
+                                <label><input type="radio" name="absence-type" value="late"> 遅刻</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="absence-date">日付</label>
+                            <input type="date" id="absence-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason-category">理由</label>
+                             <!-- ▼▼▼ name="reason-category" を追加 ▼▼▼ -->
+                            <select id="reason-category" name="reason-category" required>
+                                <option value="" disabled selected>選択してください</option>
+                                <option value="sick">病気</option>
+                                <option value="family_matter">家庭の事情</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason-detail">詳細（任意）</label>
+                            <!-- ▼▼▼ name="reason-detail" を追加 ▼▼▼ -->
+                            <textarea id="reason-detail" name="reason-detail" rows="4"></textarea>
+                        </div>
+                        <p id="report-error" class="error-message"></p>
+                        <button type="submit" class="button-primary">入力内容を確認する</button>
+                    </form>
+                </div>
+
+                <!-- 連絡履歴 -->
+                <div id="history-content" class="hidden">
+                    <h2>連絡履歴</h2>
+                    <div id="history-list">
+                        <!-- 履歴がここに動的に追加される -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 確認画面 -->
+            <section id="confirm-screen" class="hidden">
+                <h2>入力内容の確認</h2>
+                <div id="confirm-details">
+                    <!-- 確認内容がここに表示される -->
+                </div>
+                <div class="button-group">
+                    <button id="back-to-form-button" class="button-secondary">修正する</button>
+                    <button id="submit-report-button" class="button-primary">この内容で連絡する</button>
+                </div>
+            </section>
+
+            <!-- 完了画面 -->
+            <section id="complete-screen" class="hidden">
+                <h2>連絡が完了しました</h2>
+                <p>連絡を受け付けました。ご協力ありがとうございます。</p>
+                <button id="back-to-top-button" class="button-primary">連絡フォームに戻る</button>
+            </section>
+        </main>
+    </div>
+
+    <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

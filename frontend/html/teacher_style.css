@@ -1,0 +1,371 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --background-color: #ecf0f1;
+    --widget-bg-color: #ffffff;
+    --text-color: #34495e;
+    --border-color: #bdc3c7;
+    --green: #27ae60;
+    --yellow: #f1c40f;
+    --red: #c0392b;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* --- ログイン画面 --- */
+#login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem;
+    background-color: var(--widget-bg-color);
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+}
+.login-box h2 { text-align: center; color: var(--primary-color); }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; }
+.form-group input { width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box;}
+.button-primary { width: 100%; padding: 0.8rem; background-color: var(--primary-color); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+.button-primary:hover { background-color: #34495e; }
+.button-secondary { background-color: var(--secondary-color); color: white; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+
+/* --- ダッシュボード --- */
+#dashboard-container { display: flex; flex-direction: column; height: 100vh; }
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    flex-shrink: 0;
+}
+.dashboard-header h1 { font-size: 1.5rem; }
+#logout-button { background-color: var(--secondary-color); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; }
+
+.dashboard-main { display: flex; flex-grow: 1; overflow: hidden; }
+.filters-sidebar {
+    width: 280px;
+    padding: 1.5rem;
+    background-color: var(--widget-bg-color);
+    overflow-y: auto;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border-color);
+}
+.filters-sidebar h3 { margin-top: 0; border-bottom: 2px solid var(--secondary-color); padding-bottom: 0.5rem;}
+.filter-group { margin-bottom: 1.5rem; }
+.filter-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.filter-group select, .filter-group input { width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; }
+#filter-apply-button { width: 100%; margin-bottom: 0.5rem; }
+#filter-reset-button { width: 100%; background: none; border: 1px solid var(--border-color); padding: 0.7rem; }
+
+.content-area {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+.table-section { margin-bottom: 1rem; background-color: var(--widget-bg-color); padding: 1.5rem; border-radius: 8px; box-shadow: var(--box-shadow); }
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.table-wrapper { width: 100%; overflow-x: auto; }
+
+/* DataTablesのカスタマイズ */
+.status-badge { padding: 0.2rem 0.6rem; border-radius: 12px; color: white; font-size: 0.8rem; }
+.status-approved { background-color: var(--green); }
+.status-pending { background-color: var(--yellow); color: var(--text-color); }
+.action-buttons button { margin-right: 5px; padding: 0.3rem 0.6rem; border: none; border-radius: 4px; cursor: pointer; color: white; }
+.btn-approve { background-color: var(--green); }
+.btn-reject { background-color: var(--red); }
+
+/* --- ユーティリティ --- */
+.hidden { display: none !important; }
+.error-message { color: var(--red); font-size: 0.9rem; min-height: 1.2rem; }
+#loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.spinner { border: 5px solid #f3f3f3; border-top: 5px solid var(--secondary-color); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* 通知トースト */
+#notification-toast { position: fixed; top: 20px; right: 20px; background-color: var(--primary-color); color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: var(--box-shadow); z-index: 1000; animation: fadeInOut 5s ease-in-out; }
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; transform: translateY(-20px); }
+    10%, 90% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 統計情報カード --- */
+/* .stats-section {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    background-color: var(--background-color);
+} */
+.stats-section {
+    display: grid; /* FlexboxからGridレイアウトに変更 */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* レスポンシブなグリッド */
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background-color: var(--background-color);
+}
+/* .stat-card {
+    flex: 1;
+    background-color: var(--widget-bg-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+} */
+.stat-card {
+    background-color: var(--widget-bg-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    border-top: 4px solid var(--secondary-color); /* 上部にアクセントカラー */
+}
+/* 未確認のカードを目立たせる */
+.stat-card.urgent {
+    border-top-color: var(--yellow);
+}
+.stat-card.urgent .stat-number {
+    color: var(--yellow);
+}
+/* 週次などの補助的な情報を少し控えめにする */
+.stat-card.secondary {
+    border-top-color: #bdc3c7;
+}
+.stat-card.secondary .stat-number {
+    color: #7f8c8d;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.stat-label {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 600;
+}
+/* .stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.stat-label {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--secondary-color);
+} */
+
+/* --- モーダルウィンドウ --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0; /* 初期状態は透明 */
+    visibility: hidden; /* 初期状態は非表示 */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.95); /* 初期状態は少し小さい */
+    transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #aaa;
+}
+.modal-close-button:hover {
+    color: #333;
+}
+
+#modal-details-content p {
+    margin: 0 0 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #eee;
+    line-height: 1.6;
+}
+#modal-details-content p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+#modal-details-content strong {
+    display: inline-block;
+    width: 100px; /* ラベルの幅を揃える */
+    font-weight: bold;
+    color: var(--primary-color);
+    vertical-align: top;
+}
+
+/* テーブルの行にカーソルをポインターにする */
+#reports-table tbody tr {
+    cursor: pointer;
+}
+
+/* --- モーダルウィンドウ ---
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #aaa;
+}
+#modal-details-content p {
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+#modal-details-content p:last-child {
+    border-bottom: none;
+}
+#modal-details-content strong {
+    display: inline-block;
+    width: 100px;
+    color: var(--primary-color);
+} */
+
+/* --- トレンドグラフ --- */
+.chart-section {
+    background-color: var(--widget-bg-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1.5rem; /* テーブルとの間に余白を追加 */
+}
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.chart-header h3 {
+    margin: 0;
+}
+
+.chart-toggle-buttons .toggle-button {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: var(--text-color);
+    border-radius: 4px;
+    margin-left: 0.5rem;
+}
+.chart-toggle-buttons .toggle-button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 300px; /* グラフの高さを指定 */
+}
+
+/* ヘッダーメニュー */
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.menu-link {
+    color: white;
+    text-decoration: none;
+}
+.menu-link:hover {
+    text-decoration: underline;
+}
+/* フォームフッター */
+.form-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+/* メッセージ表示用 */
+.message { min-height: 1.2rem; font-weight: bold; }
+.message.success { color: var(--green); }
+.message.error { color: var(--red); }
+
+/* --- 印刷用スタイル --- */
+@media print {
+    body { background-color: white; }
+    .dashboard-header, .filters-sidebar, .table-header button, .action-buttons {
+        display: none;
+    }
+    /* 印刷時にはグラフも非表示にする */
+    .chart-section {
+        display: none;
+    }
+    .dashboard-main { display: block; }
+    .content-area { padding: 0; overflow: visible; }
+    .table-section { box-shadow: none; border: 1px solid #ccc; }
+    #dashboard-container { height: auto; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者用パネル</title>
+    <link rel="stylesheet" href="admin_style.css">
+</head>
+<body>
+    <header>
+        <h1>管理者用パネル</h1>
+        <button id="logout-button">ログアウト</button>
+    </header>
+    <main class="container">
+        <section class="card">
+            <h2>ユーザー管理</h2>
+            <div class="user-list">
+                <h3>教員リスト</h3>
+                <ul id="teacher-list"></ul>
+                <h3>保護者リスト</h3>
+                <ul id="parent-list"></ul>
+            </div>
+            <hr>
+            <h3>新規ユーザー作成</h3>
+            <form id="create-user-form">
+                <select name="role" required>
+                    <option value="teacher">教員</option>
+                    <option value="parent">保護者</option>
+                </select>
+                <input type="text" name="name" placeholder="氏名" required>
+                <input type="email" name="email" placeholder="メールアドレス" required>
+                <input type="password" name="password" placeholder="初期パスワード" required>
+                <button type="submit">作成</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>生徒管理</h2>
+            <div class="student-list">
+                <h3>生徒リスト</h3>
+                <ul id="student-list"></ul>
+            </div>
+             <hr>
+            <h3>新規生徒登録</h3>
+            <form id="create-student-form">
+                <input type="text" name="name" placeholder="生徒氏名" required>
+                <select name="class_id" required>
+                    <option value="">クラスを選択</option>
+                    <!-- クラスはJSで動的に追加 -->
+                </select>
+                <button type="submit">登録</button>
+            </form>
+        </section>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="admin_script.js"></script>
+</body>
+</html>
